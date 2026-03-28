@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enneagram Personality Assessment | NXA Insurance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #E8C547;
+            --gold-dark: #B8960C;
+            --dark-blue: #1a2744;
+            --dark-blue-light: #2a3a5c;
+            --dark-blue-lighter: #3a4a6c;
+            --white: #ffffff;
+            --gray-light: #f5f5f5;
+            --gray: #888888;
+            --shadow: rgba(26, 39, 68, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--dark-blue-light) 100%);
+            min-height: 100vh;
+            color: var(--dark-blue);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--dark-blue);
+        }
+
+        .subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--dark-blue);
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        h2 {
+            color: var(--dark-blue);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .intro-text {
+            color: var(--dark-blue-lighter);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-blue);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Button Styles */
+        .btn {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--white);
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: var(--dark-blue-lighter);
+            box-shadow: 0 4px 15px rgba(26, 39, 68, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark-blue);
+            box-shadow: 0 6px 20px rgba(26, 39, 68, 0.4);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Question Styles */
+        .question-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .question-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            color: var(--dark-blue);
+            margin-bottom: 30px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* Likert Scale */
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .likert-option {
+            flex: 1;
+            text-align: center;
+        }
+
+        .likert-option input {
+            display: none;
+        }
+
+        .likert-option label {
+            display: block;
+            padding: 20px 10px;
+            background: var(--gray-light);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--dark-blue-lighter);
+        }
+
+        .likert-option label:hover {
+            background: #e8e8e8;
+            transform: scale(1.05);
+        }
+
+        .likert-option input:checked + label {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--white);
+            border-color: var(--gold-dark);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .likert-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 15px;
+        }
+
+        .navigation .btn {
+            flex: 1;
+            max-width: 200px;
+        }
+
+        /* Results Styles */
+        .results-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results-container.active {
+            display: block;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .primary-type {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--dark-blue-light) 100%);
+            color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .primary-type::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gold);
+        }
+
+        .type-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .type-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .wing-info {
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            font-style: italic;
+        }
+
+        .type-description {
+            background: var(--gray-light);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .type-description h3 {
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .type-description p {
+            color: var(--dark-blue-lighter);
+            line-height: 1.8;
+        }
+
+        .traits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .trait-box {
+            background: var(--white);
+            border: 2px solid var(--gray-light);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .trait-box:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .trait-box h4 {
+            color: var(--gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .trait-box p {
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+
+        /* Chart Styles */
+        .chart-container {
+            background: var(--gray-light);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .chart-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--dark-blue);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .chart-label {
+            width: 120px;
+            font-weight: 600;
+            color: var(--dark-blue);
+            font-size: 0.9rem;
+        }
+
+        .chart-bar-track {
+            flex: 1;
+            height: 30px;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 0 15px;
+            position: relative;
+        }
+
+        .chart-bar-fill {
+            height: 100%;
+            border-radius: 15px;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+        }
+
+        .chart-bar-fill.primary {
+            background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+        }
+
+        .chart-bar-fill.secondary {
+            background: linear-gradient(90deg, var(--dark-blue-lighter) 0%, var(--dark-blue-light) 100%);
+        }
+
+        .chart-bar-fill.default {
+            background: linear-gradient(90deg, #c0c0c0 0%, #d0d0d0 100%);
+        }
+
+        .chart-value {
+            font-weight: 700;
+            color: var(--white);
+            font-size: 0.85rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .chart-score {
+            width: 50px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--dark-blue);
+        }
+
+        /* Career Insights */
+        .career-section {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--dark-blue-light) 100%);
+            color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .career-section h3 {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .career-section p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .career-section ul {
+            margin-left: 20px;
+            line-height: 2;
+        }
+
+        .career-section li {
+            margin-bottom: 5px;
+        }
+
+        .career-section strong {
+            color: var(--gold-light);
+        }
+
+        /* Top 3 Types */
+        .top-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .top-type-card {
+            background: var(--gray-light);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .top-type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .top-type-card.rank-1 {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: var(--white);
+        }
+
+        .top-type-card.rank-1 .top-type-score {
+            color: var(--white);
+        }
+
+        .top-type-rank {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .top-type-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .top-type-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .top-type-score {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--gray-light);
+            border-top: 4px solid var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        .spinner.active {
+            display: block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 25px;
+                border-radius: 15px;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .likert-scale {
+                flex-wrap: wrap;
+            }
+
+            .likert-option {
+                flex: 0 0 calc(20% - 8px);
+            }
+
+            .likert-option label {
+                padding: 15px 5px;
+                font-size: 1rem;
+            }
+
+            .likert-labels {
+                font-size: 0.7rem;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .navigation .btn {
+                max-width: 100%;
+            }
+
+            .chart-label {
+                width: 80px;
+                font-size: 0.75rem;
+            }
+
+            .top-types {
+                grid-template-columns: 1fr;
+            }
+
+            .traits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .type-number {
+                font-size: 3rem;
+            }
+
+            .type-name {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Hidden form for Formspree */
+        #formspree-form {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Intro Section -->
+            <div id="intro-section" class="intro-section active">
+                <div class="header">
+                    <div class="logo">NXA <span>Insurance</span></div>
+                    <h1>Enneagram Personality Assessment</h1>
+                    <p class="subtitle">Discover Your Professional Profile</p>
+                </div>
+                
+                <p class="intro-text">
+                    The Enneagram is a powerful framework for understanding personality types, 
+                    motivations, and behavioral patterns. This assessment will help identify your 
+                    core personality type and how it relates to your professional strengths in 
+                    the insurance and financial advisory industry.
+                </p>
+
+                <div class="form-group">
+                    <label for="user-name">Full Name *</label>
+                    <input type="text" id="user-name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="user-email">Email Address *</label>
+                    <input type="email" id="user-email" placeholder="Enter your email address" required>
+                </div>
+
+                <div class="btn-container">
+                    <button class="btn" onclick="startAssessment()">Start Assessment</button>
+                </div>
+            </div>
+
+            <!-- Question Section -->
+            <div id="question-section" class="question-container">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>Progress</span>
+                        <span id="progress-text">1 of 30</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 3%"></div>
+                    </div>
+                </div>
+
+                <div id="question-content">
+                    <!-- Questions will be dynamically inserted here -->
+                </div>
+
+                <div class="navigation">
+                    <button class="btn btn-secondary" id="prev-btn" onclick="previousQuestion()" style="display: none;">Previous</button>
+                    <button class="btn" id="next-btn" onclick="nextQuestion()" disabled>Next</button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="results-container">
+                <div class="success-message" id="success-message">
+                    ✓ Your results have been sent to our team. We'll be in touch soon!
+                </div>
+
+                <div class="result-header">
+                    <h1>Your Enneagram Profile</h1>
+                    <p class="subtitle">Based on your assessment responses</p>
+                </div>
+
+                <div class="primary-type" id="primary-type-display">
+                    <!-- Primary type will be displayed here -->
+                </div>
+
+                <div class="top-types" id="top-types-display">
+                    <!-- Top 3 types will be displayed here -->
+                </div>
+
+                <div class="type-description" id="type-description">
+                    <!-- Type description will be displayed here -->
+                </div>
+
+                <div class="traits-grid" id="traits-grid">
+                    <!-- Core traits will be displayed here -->
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-title">Your Complete Profile - All 9 Types</div>
+                    <div id="chart-bars">
+                        <!-- Chart bars will be displayed here -->
+                    </div>
+                </div>
+
+                <div class="career-section" id="career-section">
+                    <!-- Career insights will be displayed here -->
+                </div>
+
+                <div class="spinner" id="submit-spinner"></div>
+
+                <div class="btn-container">
+                    <button class="btn" onclick="retakeTest()">Retake Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Formspree Form -->
+    <form id="formspree-form" action="https://formspree.io/f/xnqelwqe" method="POST">
+        <input type="text" name="name" id="form-name">
+        <input type="email" name="email" id="form-email">
+        <input type="text" name="primary_type" id="form-primary-type">
+        <input type="text" name="wing_type" id="form-wing-type">
+        <input type="text" name="all_scores" id="form-all-scores">
+        <input type="text" name="timestamp" id="form-timestamp">
+    </form>
+
+    <script>
+        // Enneagram Questions Data (30 questions, 3-4 per type)
+        const questions = [
+            // Type 1: The Reformer (4 questions)
+            { id: 1, type: 1, text: "I often feel responsible for fixing problems around me." },
+            { id: 2, type: 1, text: "I have a strong inner critic that drives me to improve." },
+            { id: 3, type: 1, text: "I believe there is a right way to do things and strive to find it." },
+            { id: 4, type: 1, text: "I feel frustrated when others don't meet my standards of excellence." },
+
+            // Type 2: The Helper (4 questions)
+            { id: 5, type: 2, text: "I naturally sense what others need and want to help them." },
+            { id: 6, type: 2, text: "I feel most valued when I am needed by others." },
+            { id: 7, type: 2, text: "I often put others' needs before my own." },
+            { id: 8, type: 2, text: "I find it hard to say no when someone asks for my help." },
+
+            // Type 3: The Achiever (4 questions)
+            { id: 9, type: 3, text: "I am driven to succeed and be recognized for my accomplishments." },
+            { id: 10, type: 3, text: "I adapt my image to fit what others expect of me." },
+            { id: 11, type: 3, text: "Efficiency and productivity are extremely important to me." },
+            { id: 12, type: 3, text: "I feel empty if I'm not working toward a significant goal." },
+
+            // Type 4: The Individualist (3 questions)
+            { id: 13, type: 4, text: "I often feel different from others, like something is missing in me." },
+            { id: 14, type: 4, text: "I am drawn to expressing my unique identity through creative pursuits." },
+            { id: 15, type: 4, text: "I experience emotions more intensely than most people around me." },
+
+            // Type 5: The Investigator (4 questions)
+            { id: 16, type: 5, text: "I need time alone to process information and recharge." },
+            { id: 17, type: 5, text: "I prefer to observe and analyze before participating." },
+            { id: 18, type: 5, text: "I accumulate knowledge to feel competent and prepared." },
+            { id: 19, type: 5, text: "I guard my privacy and personal boundaries carefully." },
+
+            // Type 6: The Loyalist (3 questions)
+            { id: 20, type: 6, text: "I am always scanning for potential problems or threats." },
+            { id: 21, type: 6, text: "Loyalty and trust are the foundation of my relationships." },
+            { id: 22, type: 6, text: "I seek reassurance and guidance from authority figures or trusted allies." },
+
+            // Type 7: The Enthusiast (3 questions)
+            { id: 23, type: 7, text: "I constantly seek new experiences and exciting possibilities." },
+            { id: 24, type: 7, text: "I avoid pain and discomfort by staying busy and optimistic." },
+            { id: 25, type: 7, text: "I get restless when things become routine or limiting." },
+
+            // Type 8: The Challenger (3 questions)
+            { id: 26, type: 8, text: "I take charge naturally and protect those in my care." },
+            { id: 27, type: 8, text: "I confront challenges directly and don't back down easily." },
+            { id: 28, type: 8, text: "I value honesty above comfort, even when it's uncomfortable." },
+
+            // Type 9: The Peacemaker (3 questions)
+            { id: 29, type: 9, text: "I prefer to go with the flow rather than assert my own agenda." },
+            { id: 30, type: 9, text: "I can see all sides of a conflict and help others find common ground." }
+        ];
+
+        // Enneagram Type Data
+        const typeData = {
+            1: {
+                name: "The Reformer",
+                subtitle: "Principled, Purposeful, Perfectionist",
+                description: "Ones are ethical, dedicated, and reliable, with a strong sense of right and wrong. They strive for integrity and are driven by the desire to improve themselves and the world around them. Their attention to detail and commitment to excellence makes them valuable in roles requiring precision and accountability.",
+                coreFear: "Being corrupt, defective, or imperfect",
+                coreDesire: "To be good, virtuous, and balanced",
+                keyMotivation: "To be right, to strive higher, to improve everything",
+                strengths: ["Integrity", "Discernment", "Dedication", "High standards"],
+                challenges: ["Perfectionism", "Critical nature", "Difficulty relaxing"]
+            },
+            2: {
+                name: "The Helper",
+                subtitle: "Caring, Generous, People-Pleasing",
+                description: "Twos are empathetic, sincere, and warm-hearted. They are friendly, generous, and self-sacrificing, but can also be sentimental, flattering, and people-pleasing. They are driven by their need to be loved and needed, and they excel at building relationships.",
+                coreFear: "Being unwanted, unloved, or worthless",
+                coreDesire: "To feel loved and appreciated",
+                keyMotivation: "To be loved, to express feelings for others",
+                strengths: ["Empathy", "Generosity", "Relationship building", "Emotional intelligence"],
+                challenges: ["People-pleasing", "Neglecting own needs", "Boundary issues"]
+            },
+            3: {
+                name: "The Achiever",
+                subtitle: "Adaptable, Ambitious, Image-Conscious",
+                description: "Threes are self-assured, attractive, and charming. Ambitious, competent, and energetic, they can also be status-conscious and highly driven for advancement. They are concerned about their image and what others think of them.",
+                coreFear: "Being worthless, a failure, or incompetent",
+                coreDesire: "To be valuable, successful, and admired",
+                keyMotivation: "To be affirmed, to distinguish themselves",
+                strengths: ["Ambition", "Adaptability", "Efficiency", "Communication"],
+                challenges: ["Image focus", "Workaholism", "Authenticity struggles"]
+            },
+            4: {
+                name: "The Individualist",
+                subtitle: "Expressive, Sensitive, Self-Absorbed",
+                description: "Fours are self-aware, sensitive, and reserved. They are emotionally honest, personal, and creative, but can also be moody and self-conscious. They have a deep need to express their uniqueness and find meaning in their experiences.",
+                coreFear: "Having no identity or significance",
+                coreDesire: "To find themselves and their significance",
+                keyMotivation: "To express their individuality, to create beauty",
+                strengths: ["Creativity", "Authenticity", "Emotional depth", "Aesthetic sense"],
+                challenges: ["Moodiness", "Self-consciousness", "Envy"]
+            },
+            5: {
+                name: "The Investigator",
+                subtitle: "Perceptive, Analytical, Isolated",
+                description: "Fives are alert, insightful, and curious. They are able to concentrate and focus on developing complex ideas and skills. Independent, innovative, and inventive, they can also become preoccupied with their thoughts and imaginary constructs.",
+                coreFear: "Being helpless, useless, or incompetent",
+                coreDesire: "To be capable and competent",
+                keyMotivation: "To possess knowledge, to understand",
+                strengths: ["Expertise", "Objectivity", "Innovation", "Focus"],
+                challenges: ["Isolation", "Overthinking", "Disconnection from emotions"]
+            },
+            6: {
+                name: "The Loyalist",
+                subtitle: "Committed, Responsible, Anxious",
+                description: "Sixes are reliable, hard-working, and responsible. They are excellent troubleshooters who foresee problems and foster cooperation. They value security and belonging, and they are loyal to their beliefs, commitments, and relationships.",
+                coreFear: "Being without support or guidance",
+                coreDesire: "To have security and support",
+                keyMotivation: "To have security, to feel supported",
+                strengths: ["Loyalty", "Problem-solving", "Teamwork", "Responsibility"],
+                challenges: ["Anxiety", "Self-doubt", "Catastrophizing"]
+            },
+            7: {
+                name: "The Enthusiast",
+                subtitle: "Spontaneous, Optimistic, Scattered",
+                description: "Sevens are extroverted, optimistic, and versatile. They are playful, high-spirited, and practical, but also can be undisciplined and scattered. They are motivated by a desire to be happy, to plan enjoyable experiences, and to keep their options open.",
+                coreFear: "Being deprived or trapped in pain",
+                coreDesire: "To be satisfied and content",
+                keyMotivation: "To maintain freedom and happiness",
+                strengths: ["Optimism", "Versatility", "Vision", "Enthusiasm"],
+                challenges: ["Impulsiveness", "Avoidance", "Scattered focus"]
+            },
+            8: {
+                name: "The Challenger",
+                subtitle: "Confident, Decisive, Confrontational",
+                description: "Eights are self-confident, strong, and assertive. Protective, resourceful, and decisive, they can also be proud and domineering. They are driven by a need to be independent and in control of their own life and destiny.",
+                coreFear: "Being controlled or harmed by others",
+                coreDesire: "To protect themselves and be in control",
+                keyMotivation: "To be self-reliant, to prove strength",
+                strengths: ["Leadership", "Decisiveness", "Protection", "Resourcefulness"],
+                challenges: ["Domineering", "Excessive control", "Intensity"]
+            },
+            9: {
+                name: "The Peacemaker",
+                subtitle: "Easy-Going, Accommodating, Complacent",
+                description: "Nines are accepting, trusting, and stable. They are usually creative, optimistic, and supportive, but can also be too willing to go along with others to keep the peace. They are motivated by a need to have inner stability and peace of mind.",
+                coreFear: "Loss, separation, or conflict",
+                coreDesire: "To have inner stability and peace",
+                keyMotivation: "To create harmony, to avoid conflict",
+                strengths: ["Diplomacy", "Perspective", "Calmness", "Inclusivity"],
+                challenges: ["Conflict avoidance", "Stubbornness", "Self-neglect"]
+            }
+        };
+
+        // Career insights for insurance/financial advisory
+        const careerInsights = {
+            1: {
+                fit: "Excellent fit for compliance, risk management, and quality assurance roles. Your eye for detail ensures thorough policy reviews.",
+                roles: ["Compliance Officer", "Risk Manager", "Policy Review Specialist", "Quality Assurance Manager"],
+                advice: "Channel your perfectionism into creating flawless client experiences. Your high standards will build trust and credibility."
+            },
+            2: {
+                fit: "Outstanding fit for client relationship management and customer service. Your natural empathy helps you understand client needs deeply.",
+                roles: ["Client Relationship Manager", "Customer Service Lead", "Benefits Counselor", "Claims Advocate"],
+                advice: "Your caring nature builds lasting client loyalty. Remember to set boundaries to avoid burnout while serving others."
+            },
+            3: {
+                fit: "Ideal for sales, business development, and leadership positions. Your drive and adaptability excel in competitive environments.",
+                roles: ["Sales Director", "Business Development Manager", "Agency Leader", "Financial Advisor"],
+                advice: "Your ambition drives results. Balance image-consciousness with authentic connections for sustainable success."
+            },
+            4: {
+                fit: "Well-suited for marketing, brand development, and creating unique client experiences. Your creativity differentiates your approach.",
+                roles: ["Marketing Strategist", "Brand Consultant", "Client Experience Designer", "Content Creator"],
+                advice: "Your unique perspective creates memorable client interactions. Use your emotional depth to connect authentically."
+            },
+            5: {
+                fit: "Perfect for underwriting, actuarial analysis, and research roles. Your analytical skills ensure accurate risk assessment.",
+                roles: ["Underwriter", "Actuarial Analyst", "Research Director", "Product Development Specialist"],
+                advice: "Your expertise builds client confidence. Share your knowledge while developing interpersonal rapport."
+            },
+            6: {
+                fit: "Great fit for team leadership and client advisory roles. Your loyalty and problem-solving create secure environments.",
+                roles: ["Team Leader", "Client Advisor", "Security Specialist", "Claims Manager"],
+                advice: "Your thoroughness protects clients from risks. Trust your instincts while building self-confidence."
+            },
+            7: {
+                fit: "Excellent for new business development, networking, and innovative product roles. Your enthusiasm is contagious.",
+                roles: ["New Business Developer", "Networker/Event Planner", "Product Innovator", "Digital Marketing Lead"],
+                advice: "Your optimism attracts opportunities. Develop follow-through discipline to maximize your natural energy."
+            },
+            8: {
+                fit: "Strong fit for executive leadership and negotiation roles. Your decisiveness inspires confidence in high-stakes situations.",
+                roles: ["Executive Leader", "Negotiation Specialist", "Crisis Manager", "Regional Director"],
+                advice: "Your leadership protects client interests. Soften your approach when building long-term relationships."
+            },
+            9: {
+                fit: "Well-suited for mediation, team coordination, and holistic financial planning. Your calm presence reassures clients.",
+                roles: ["Financial Planner", "Team Coordinator", "Mediator", "Wellness Program Manager"],
+                advice: "Your stability is a client asset. Develop assertiveness to advocate effectively for client needs."
+            }
+        };
+
+        // State management
+        let currentQuestion = 0;
+        let answers = {};
+        let userName = '';
+        let userEmail = '';
+
+        // Start the assessment
+        function startAssessment() {
+            userName = document.getElementById('user-name').value.trim();
+            userEmail = document.getElementById('user-email').value.trim();
+
+            if (!userName || !userEmail) {
+                alert('Please enter both your name and email to begin.');
+                return;
+            }
+
+            if (!isValidEmail(userEmail)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+
+            document.getElementById('intro-section').style.display = 'none';
+            document.getElementById('question-section').classList.add('active');
+            renderQuestion();
+        }
+
+        // Validate email
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Render current question
+        function renderQuestion() {
+            const question = questions[currentQuestion];
+            const progressPercent = ((currentQuestion + 1) / questions.length) * 100;
+
+            document.getElementById('progress-text').textContent = `${currentQuestion + 1} of ${questions.length}`;
+            document.getElementById('progress-fill').style.width = `${progressPercent}%`;
+
+            const questionHTML = `
+                <div class="question-number">Question ${currentQuestion + 1}</div>
+                <div class="question-text">${question.text}</div>
+                <div class="likert-scale">
+                    <div class="likert-option">
+                        <input type="radio" name="q${question.id}" id="q${question.id}_1" value="1" ${answers[question.id] === 1 ? 'checked' : ''} onchange="selectAnswer(${question.id}, 1)">
+                        <label for="q${question.id}_1">1</label>
+                    </div>
+                    <div class="likert-option">
+                        <input type="radio" name="q${question.id}" id="q${question.id}_2" value="2" ${answers[question.id] === 2 ? 'checked' : ''} onchange="selectAnswer(${question.id}, 2)">
+                        <label for="q${question.id}_2">2</label>
+                    </div>
+                    <div class="likert-option">
+                        <input type="radio" name="q${question.id}" id="q${question.id}_3" value="3" ${answers[question.id] === 3 ? 'checked' : ''} onchange="selectAnswer(${question.id}, 3)">
+                        <label for="q${question.id}_3">3</label>
+                    </div>
+                    <div class="likert-option">
+                        <input type="radio" name="q${question.id}" id="q${question.id}_4" value="4" ${answers[question.id] === 4 ? 'checked' : ''} onchange="selectAnswer(${question.id}, 4)">
+                        <label for="q${question.id}_4">4</label>
+                    </div>
+                    <div class="likert-option">
+                        <input type="radio" name="q${question.id}" id="q${question.id}_5" value="5" ${answers[question.id] === 5 ? 'checked' : ''} onchange="selectAnswer(${question.id}, 5)">
+                        <label for="q${question.id}_5">5</label>
+                    </div>
+                </div>
+                <div class="likert-labels">
+                    <span>Strongly Disagree</span>
+                    <span>Strongly Agree</span>
+                </div>
+            `;
+
+            document.getElementById('question-content').innerHTML = questionHTML;
+
+            // Update navigation buttons
+            document.getElementById('prev-btn').style.display = currentQuestion === 0 ? 'none' : 'inline-block';
+            document.getElementById('next-btn').textContent = currentQuestion === questions.length - 1 ? 'View Results' : 'Next';
+            document.getElementById('next-btn').disabled = !answers[question.id];
+        }
+
+        // Select an answer
+        function selectAnswer(questionId, value) {
+            answers[questionId] = value;
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        // Go to next question
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Go to previous question
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        // Calculate and display results
+        function showResults() {
+            // Calculate scores for each type
+            const scores = {};
+            for (let i = 1; i <= 9; i++) {
+                scores[i] = 0;
+            }
+
+            questions.forEach(q => {
+                if (answers[q.id]) {
+                    scores[q.type] += answers[q.id];
+                }
+            }
+
+            // Count questions per type for percentage calculation
+            const questionCounts = {};
+            questions.forEach(q => {
+                questionCounts[q.type] = (questionCounts[q.type] || 0) + 1;
+            });
+
+            // Calculate percentages
+            const percentages = {};
+            for (let i = 1; i <= 9; i++) {
+                const maxPossible = questionCounts[i] * 5;
+                percentages[i] = Math.round((scores[i] / maxPossible) * 100);
+            }
+
+            // Find primary type (highest score)
+            let primaryType = 1;
+            let maxScore = scores[1];
+            for (let i = 2; i <= 9; i++) {
+                if (scores[i] > maxScore) {
+                    maxScore = scores[i];
+                    primaryType = i;
+                }
+            }
+
+            // Find wing (highest adjacent type)
+            const wingOptions = [];
+            if (primaryType === 1) wingOptions.push(9, 2);
+            else if (primaryType === 9) wingOptions.push(8, 1);
+            else wingOptions.push(primaryType - 1, primaryType + 1);
+
+            let wingType = wingOptions[0];
+            if (scores[wingOptions[1]] > scores[wingOptions[0]]) {
+                wingType = wingOptions[1];
+            }
+
+            // Get top 3 types
+            const sortedTypes = Object.keys(scores)
+                .map(Number)
+                .sort((a, b) => scores[b] - scores[a]);
+            const top3 = sortedTypes.slice(0, 3);
+
+            // Display results
+            displayResults(primaryType, wingType, percentages, top3, scores);
+
+            // Submit to Formspree
+            submitToFormspree(primaryType, wingType, percentages);
+
+            // Hide question section, show results
+            document.getElementById('question-section').classList.remove('active');
+            document.getElementById('results-section').classList.add('active');
+        }
+
+        // Display results on page
+        function displayResults(primaryType, wingType, percentages, top3, scores) {
+            const typeInfo = typeData[primaryType];
+            const wingInfo = typeData[wingType];
+
+            // Primary type display
+            document.getElementById('primary-type-display').innerHTML = `
+                <div class="type-number">Type ${primaryType}</div>
+                <div class="type-name">${typeInfo.name}</div>
+                <div class="wing-info">${typeInfo.subtitle} | Wing ${wingType}: ${wingInfo.name}</div>
+            `;
+
+            // Top 3 types
+            document.getElementById('top-types-display').innerHTML = top3.map((type, index) => `
+                <div class="top-type-card rank-${index + 1}">
+                    <div class="top-type-rank">${index === 0 ? 'Primary' : index === 1 ? 'Secondary' : 'Tertiary'}</div>
+                    <div class="top-type-number">${type}</div>
+                    <div class="top-type-name">${typeData[type].name}</div>
+                    <div class="top-type-score">${percentages[type]}%</div>
+                </div>
+            `).join('');
+
+            // Type description
+            document.getElementById('type-description').innerHTML = `
+                <h3>About Type ${primaryType}: ${typeInfo.name}</h3>
+                <p>${typeInfo.description}</p>
+            `;
+
+            // Core traits
+            document.getElementById('traits-grid').innerHTML = `
+                <div class="trait-box">
+                    <h4>Core Fear</h4>
+                    <p>${typeInfo.coreFear}</p>
+                </div>
+                <div class="trait-box">
+                    <h4>Core Desire</h4>
+                    <p>${typeInfo.coreDesire}</p>
+                </div>
+                <div class="trait-box">
+                    <h4>Key Motivation</h4>
+                    <p>${typeInfo.keyMotivation}</p>
+                </div>
+            `;
+
+            // Chart bars
+            const chartHTML = Object.keys(percentages)
+                .map(Number)
+                .map(type => {
+                    const isPrimary = type === primaryType;
+                    const isSecondary = type === wingType;
+                    const barClass = isPrimary ? 'primary' : isSecondary ? 'secondary' : 'default';
+                    return `
+                        <div class="chart-bar">
+                            <div class="chart-label">Type ${type}</div>
+                            <div class="chart-bar-track">
+                                <div class="chart-bar-fill ${barClass}" style="width: ${percentages[type]}%">
+                                    <span class="chart-value">${isPrimary ? '★' : ''}</span>
+                                </div>
+                            </div>
+                            <div class="chart-score">${percentages[type]}%</div>
+                        </div>
+                    `;
+                }).join('');
+            document.getElementById('chart-bars').innerHTML = chartHTML;
+
+            // Career insights
+            const career = careerInsights[primaryType];
+            document.getElementById('career-section').innerHTML = `
+                <h3>💼 Career Insights for Insurance & Financial Advisory</h3>
+                <p><strong>Your Fit:</strong> ${career.fit}</p>
+                <p><strong>Recommended Roles:</strong></p>
+                <ul>
+                    ${career.roles.map(role => `<li>${role}</li>`).join('')}
+                </ul>
+                <p><strong>Growth Advice:</strong> ${career.advice}</p>
+            `;
+        }
+
+        // Submit results to Formspree
+        function submitToFormspree(primaryType, wingType, percentages) {
+            const form = document.getElementById('formspree-form');
+            
+            document.getElementById('form-name').value = userName;
+            document.getElementById('form-email').value = userEmail;
+            document.getElementById('form-primary-type').value = `Type ${primaryType}: ${typeData[primaryType].name}`;
+            document.getElementById('form-wing-type').value = `Type ${primaryType} with wing ${wingType}: ${typeData[wingType].name}`;
+            document.getElementById('form-all-scores').value = Object.entries(percentages)
+                .map(([type, pct]) => `Type ${type}: ${pct}%`)
+                .join(', ');
+            document.getElementById('form-timestamp').value = new Date().toISOString();
+
+            // Show spinner
+            document.getElementById('submit-spinner').classList.add('active');
+
+            // Submit form
+            const formData = new FormData(form);
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                document.getElementById('submit-spinner').classList.remove('active');
+                if (response.ok) {
+                    document.getElementById('success-message').classList.add('active');
+                }
+            })
+            .catch(error => {
+                document.getElementById('submit-spinner').classList.remove('active');
+                console.error('Form submission error:', error);
+            });
+        }
+
+        // Retake the test
+        function retakeTest() {
+            currentQuestion = 0;
+            answers = {};
+            userName = '';
+            userEmail = '';
+
+            document.getElementById('user-name').value = '';
+            document.getElementById('user-email').value = '';
+            document.getElementById('success-message').classList.remove('active');
+
+            document.getElementById('results-section').classList.remove('active');
+            document.getElementById('intro-section').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
